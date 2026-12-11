@@ -1,0 +1,30 @@
+{
+  "name": "კვების ევოლუციის ატლასი",
+  "short_name": "კვების ატლასი",
+  "description": "პალეოლითიდან ეპიდემიოლოგიურ გარდატეხამდე — Cambridge World History of Food",
+  "lang": "ka",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8f5",
+  "theme_color": "#2d6a4f",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

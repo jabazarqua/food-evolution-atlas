@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2d6a4f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="კვების ატლასი" />
+  <title>კვების ევოლუციის ატლასი — CWHF</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="header-main">
+        <div class="brand-block">
+          <p class="eyebrow">The Cambridge World History of Food (CWHF) • წყაროებზე დაფუძნებული ატლასი</p>
+          <h1 id="app-title">კვების ევოლუციის ატლასი</h1>
+          <p id="app-subtitle" class="subtitle"></p>
+        </div>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="btn-install-app"
+            class="btn-install"
+            aria-haspopup="dialog"
+          >
+            📲 აპად დაყენება
+          </button>
+
+          <nav class="view-switcher" aria-label="ხედის გადართვა">
+            <button
+              type="button"
+              id="btn-view-atlas"
+              class="view-tab is-active"
+              data-view="atlas"
+              aria-pressed="true"
+            >
+              ეპოქების ატლასი
+            </button>
+            <button
+              type="button"
+              id="btn-view-compare"
+              class="view-tab"
+              data-view="compare"
+              aria-pressed="false"
+            >
+              ორი ეპოქის შედარება
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <details class="overview-drawer">
+        <summary>
+          <span>შესავალი და გამოყენებული CWHF წყაროები</span>
+          <span class="summary-hint">გახსნა / დახურვა</span>
+        </summary>
+        <div class="overview-body">
+          <p id="app-overview"></p>
+          <div id="sources-pills" class="sources-pills"></div>
+        </div>
+      </details>
+
+      <div id="epoch-stepper-bar" class="stepper-bar">
+        <button
+          type="button"
+          id="btn-prev-epoch"
+          class="step-arrow"
+          title="წინა ეპოქა (←)"
+          aria-label="წინა ეპოქა"
+        >
+          ←
+        </button>
+        <div id="epoch-stepper" class="epoch-stepper" role="tablist" aria-label="კვების ევოლუციის ეპოქები"></div>
+        <button
+          type="button"
+          id="btn-next-epoch"
+          class="step-arrow"
+          title="შემდეგი ეპოქა (→)"
+          aria-label="შემდეგი ეპოქა"
+        >
+          →
+        </button>
+        <span class="kbd-hint" title="კლავიატურით ნავიგაცია">კლავიშები: ← →</span>
+      </div>
+    </header>
+
+    <section id="mobile-context-bar" class="mobile-context-bar" aria-live="polite">
+      <div class="mobile-context-top">
+        <span id="mobile-epoch-badge" class="epoch-badge">ეპოქა 01 / 06</span>
+        <span id="mobile-epoch-period" class="period-badge"></span>
+      </div>
+      <h2 id="mobile-epoch-title" class="mobile-context-title"></h2>
+      <p id="mobile-epoch-thesis" class="mobile-context-thesis"></p>
+      <div class="mobile-quick-jumps">
+        <button type="button" class="quick-jump-pill" data-target=".map-card">🗺️ რუკა</button>
+        <button type="button" class="quick-jump-pill" data-target="#epoch-inspector">📖 ანალიზი</button>
+        <button type="button" class="quick-jump-pill" data-target=".metrics-card">📊 დიაგრამა</button>
+      </div>
+    </section>
+
+    <main id="atlas-view" class="atlas-layout">
+      <section class="atlas-left">
+        <article class="card map-card">
+          <div class="card-header map-header">
+            <div>
+              <h2 class="card-title">გეოგრაფიული კერები და ინგრედიენტის კვალი</h2>
+              <p class="card-subtitle">აირჩიეთ ეპოქის კერა რუკაზე ან დააკლიკეთ ინგრედიენტს გავრცელების მარშრუტის სანახავად</p>
+            </div>
+            <button
+              type="button"
+              id="btn-clear-trail"
+              class="btn-reset-trail is-hidden"
+            >
+              ეპოქის კერებზე დაბრუნება
+            </button>
+          </div>
+
+          <div class="trails-bar" aria-label="ინგრედიენტის კვალი">
+            <span class="trails-label">ინგრედიენტის კვალი:</span>
+            <div id="food-trails-chips" class="trails-chips"></div>
+          </div>
+
+          <div class="map-stage">
+            <div id="map" role="region" aria-label="კვების ევოლუციის ინტერაქტიული რუკა"></div>
+            <div class="map-legend">
+              <span class="legend-item">
+                <span class="dot dot-origin"></span> წარმოშობის კერა (Origin)
+              </span>
+              <span class="legend-item">
+                <span class="dot dot-hub"></span> გავრცელების / ისტორიული კვანძი (Hub)
+              </span>
+              <span id="legend-trail-item" class="legend-item is-hidden">
+                <span class="line-sample"></span> გავრცელების მარშრუტი
+              </span>
+            </div>
+          </div>
+
+          <div id="trail-card" class="trail-impact-card is-hidden" aria-live="polite"></div>
+        </article>
+
+        <article class="card metrics-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">ევოლუციური კომპრომისი</h2>
+              <p class="card-subtitle">5-ღერძიანი ნუტრიციულ-დემოგრაფიული პროფილი</p>
+            </div>
+            <span class="conceptual-badge">კონცეპტუალური შეფასება CWHF-ის მიხედვით</span>
+          </div>
+
+          <div class="metrics-grid">
+            <div id="atlas-radar" class="radar-box"></div>
+            <div id="atlas-bars" class="bars-box"></div>
+          </div>
+
+          <p id="metrics-note" class="metrics-note"></p>
+        </article>
+      </section>
+
+      <aside class="atlas-right">
+        <article id="epoch-inspector" class="card inspector-card" aria-live="polite"></article>
+      </aside>
+    </main>
+
+    <main id="compare-view" class="compare-layout is-hidden">
+      <section class="card compare-controls-card">
+        <div class="compare-selectors">
+          <div class="selector-group selector-a">
+            <label for="select-epoch-a">ეპოქა A (ბოტანიკური მწვანე)</label>
+            <select id="select-epoch-a"></select>
+          </div>
+
+          <button
+            type="button"
+            id="btn-swap-compare"
+            class="btn-swap"
+            title="ეპოქების გაცვლა"
+            aria-label="ეპოქების გაცვლა"
+          >
+            ⇄
+          </button>
+
+          <div class="selector-group selector-b">
+            <label for="select-epoch-b">ეპოქა B (ტერაკოტა)</label>
+            <select id="select-epoch-b"></select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card compare-radar-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">პროფილების ზედდება (Overlay Radar)</h2>
+            <p class="card-subtitle">ორი ეპოქის შედარებითი ბალანსი ხუთივე ევოლუციურ ღერძზე</p>
+          </div>
+          <span class="conceptual-badge">კონცეპტუალური შეფასება CWHF-ის მიხედვით</span>
+        </div>
+
+        <div class="compare-visual-grid">
+          <div class="compare-radar-wrap">
+            <div class="compare-legend">
+              <span class="legend-chip legend-a"><span class="swatch swatch-a"></span><span id="compare-legend-a"></span></span>
+              <span class="legend-chip legend-b"><span class="swatch swatch-b"></span><span id="compare-legend-b"></span></span>
+            </div>
+            <div id="compare-radar" class="radar-box"></div>
+          </div>
+          <div id="compare-metrics-diff" class="compare-diff-box"></div>
+        </div>
+      </section>
+
+      <section id="compare-side-by-side" class="compare-columns"></section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        წყარო: <em>The Cambridge World History of Food</em> (NotebookLM „Food“ კოლექცია, ნაწილები I–VII).
+        რუკის ფენა: Esri World Light Gray Canvas / OpenStreetMap. კოორდინატები გამოყენებულია მხოლოდ ვიზუალური ლოკალიზაციისთვის.
+      </p>
+    </footer>
+  </div>
+
+  <div
+    id="install-modal"
+    class="modal-backdrop is-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="install-modal-title"
+  >
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">ოფლაინ აპლიკაცია (PWA)</p>
+          <h2 id="install-modal-title">დააყენეთ მთავარ ეკრანზე</h2>
+        </div>
+        <button type="button" id="btn-close-install-modal" class="btn-modal-close" aria-label="დახურვა">✕</button>
+      </div>
+
+      <p class="modal-intro">
+        ატლასი შეგიძლიათ დაამატოთ ტელეფონის მთავარ ეკრანზე როგორც დამოუკიდებელი აპლიკაცია (მუშაობს სრულ ეკრანზე და ინახავს ტექსტებს ოფლაინ-ქეშში):
+      </p>
+
+      <div class="install-steps-grid">
+        <div class="install-platform-card">
+          <h3>iPhone / iPad (Safari)</h3>
+          <ol class="install-steps-list">
+            <li>დააჭირეთ ბრაუზერის ზოლში გაზიარების ღილაკს (<strong>Share ⬆️</strong>).</li>
+            <li>ჩამოსქროლეთ მენიუ და აირჩიეთ <strong>„Add to Home Screen“</strong> (მთავარ ეკრანზე დამატება).</li>
+            <li>დააჭირეთ <strong>„Add“</strong> — აპლიკაცია გამოჩნდება მთავარ ეკრანზე.</li>
+          </ol>
+        </div>
+
+        <div class="install-platform-card">
+          <h3>Android (Chrome)</h3>
+          <ol class="install-steps-list">
+            <li>დააჭირეთ ზედა მარჯვენა მენიუს (<strong>⋮</strong>).</li>
+            <li>აირჩიეთ <strong>„Install app“</strong> ან <strong>„Add to Home screen“</strong>.</li>
+            <li>დაადასტურეთ <strong>„Install“</strong> — ატლასი დაყენდება აპად.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
