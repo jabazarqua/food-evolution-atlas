@@ -1,10 +1,11 @@
-const CACHE_NAME = "food-evolution-atlas-v1";
+const CACHE_NAME = "food-evolution-atlas-v3";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./data.js",
   "./app.js",
+  "./evolution_ui.js",
   "./food_evolution_data.json",
   "./manifest.json",
   "./apple-touch-icon.png",

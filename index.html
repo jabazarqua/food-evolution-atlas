@@ -30,7 +30,7 @@
     <header class="site-header">
       <div class="header-main">
         <div class="brand-block">
-          <p class="eyebrow">The Cambridge World History of Food (CWHF) • წყაროებზე დაფუძნებული ატლასი</p>
+          <p class="eyebrow">CWHF + 27 ვერიფიცირებული სამეცნიერო წყარო • ნულოვანი ჰალუცინაციის ატლასი</p>
           <h1 id="app-title">კვების ევოლუციის ატლასი</h1>
           <p id="app-subtitle" class="subtitle"></p>
         </div>
@@ -64,18 +64,58 @@
             >
               ორი ეპოქის შედარება
             </button>
+            <button
+              type="button"
+              id="btn-view-gene-culture"
+              class="view-tab is-hidden"
+              data-view="gene-culture"
+              aria-pressed="false"
+            >
+              🧬 გენი–კულტურა
+            </button>
+            <button
+              type="button"
+              id="btn-view-log-time"
+              class="view-tab is-hidden"
+              data-view="log-time"
+              aria-pressed="false"
+            >
+              ⏳ ლოგ-დრო
+            </button>
+            <button
+              type="button"
+              id="btn-view-microbiome"
+              class="view-tab is-hidden"
+              data-view="microbiome"
+              aria-pressed="false"
+            >
+              🦠 მიკრობიომი &amp; GI
+            </button>
+            <button
+              type="button"
+              id="btn-view-georgia"
+              class="view-tab is-hidden"
+              data-view="georgia"
+              aria-pressed="false"
+            >
+              🇬🇪 საქართველო
+            </button>
           </nav>
         </div>
       </div>
 
       <details class="overview-drawer">
         <summary>
-          <span>შესავალი და გამოყენებული CWHF წყაროები</span>
+          <span>შესავალი და ვერიფიცირებული სამეცნიერო წყაროები (CWHF + 27 პირველწყარო)</span>
           <span class="summary-hint">გახსნა / დახურვა</span>
         </summary>
         <div class="overview-body">
           <p id="app-overview"></p>
           <div id="sources-pills" class="sources-pills"></div>
+          <div id="evolution-sources-wrap" class="evolution-sources-wrap is-hidden">
+            <p class="evolution-sources-heading">ვერიფიცირებული სამეცნიერო კორპუსი (ნულოვანი ჰალუცინაციის კონტური):</p>
+            <div id="evolution-sources-pills" class="sources-pills"></div>
+          </div>
         </div>
       </details>
 
@@ -125,13 +165,23 @@
               <h2 class="card-title">გეოგრაფიული კერები და ინგრედიენტის კვალი</h2>
               <p class="card-subtitle">აირჩიეთ ეპოქის კერა რუკაზე ან დააკლიკეთ ინგრედიენტს გავრცელების მარშრუტის სანახავად</p>
             </div>
-            <button
-              type="button"
-              id="btn-clear-trail"
-              class="btn-reset-trail is-hidden"
-            >
-              ეპოქის კერებზე დაბრუნება
-            </button>
+            <div class="map-header-actions">
+              <button
+                type="button"
+                id="btn-toggle-georgia-map"
+                class="btn-georgia-quick is-hidden"
+                aria-pressed="false"
+              >
+                🇬🇪 საქართველოს ფენა
+              </button>
+              <button
+                type="button"
+                id="btn-clear-trail"
+                class="btn-reset-trail is-hidden"
+              >
+                ეპოქის კერებზე დაბრუნება
+              </button>
+            </div>
           </div>
 
           <div class="trails-bar" aria-label="ინგრედიენტის კვალი">
@@ -148,6 +198,9 @@
               <span class="legend-item">
                 <span class="dot dot-hub"></span> გავრცელების / ისტორიული კვანძი (Hub)
               </span>
+              <span id="legend-georgia-item" class="legend-item is-hidden">
+                <span class="dot dot-georgia"></span> საქართველოს კერა (🇬🇪)
+              </span>
               <span id="legend-trail-item" class="legend-item is-hidden">
                 <span class="line-sample"></span> გავრცელების მარშრუტი
               </span>
@@ -155,6 +208,7 @@
           </div>
 
           <div id="trail-card" class="trail-impact-card is-hidden" aria-live="polite"></div>
+          <div id="georgia-overlay-card" class="georgia-overlay-card is-hidden" aria-live="polite"></div>
         </article>
 
         <article class="card metrics-card">
@@ -229,9 +283,14 @@
       <section id="compare-side-by-side" class="compare-columns"></section>
     </main>
 
+    <main id="gene-culture-view" class="evo-view is-hidden" aria-label="გენებისა და კულტურის თანაევოლუცია"></main>
+    <main id="log-time-view" class="evo-view is-hidden" aria-label="ლოგარითმული დრო და 24-საათიანი შეუსაბამობის საათი"></main>
+    <main id="microbiome-view" class="evo-view is-hidden" aria-label="მიკრობიომი და გასტროენტეროლოგიური შეუსაბამობა"></main>
+    <main id="georgia-view" class="evo-view is-hidden" aria-label="საქართველოს არქეოლოგიური და ევოლუციური ფენა"></main>
+
     <footer class="site-footer">
       <p>
-        წყარო: <em>The Cambridge World History of Food</em> (NotebookLM „Food“ კოლექცია, ნაწილები I–VII).
+        წყაროები: <em>The Cambridge World History of Food</em> (ნაწილები I–VII) და 27 ვერიფიცირებული პირველადი/ღია სამეცნიერო წყარო (არქეოგენომიკა, ჰომინინთა ენერგეტიკა, მიკრობიომი და საქართველოს არქეოლოგიური კერები — <em>PMC / Persée / Open Textbooks</em>).
         რუკის ფენა: Esri World Light Gray Canvas / OpenStreetMap. კოორდინატები გამოყენებულია მხოლოდ ვიზუალური ლოკალიზაციისთვის.
       </p>
     </footer>
@@ -279,11 +338,31 @@
     </div>
   </div>
 
+  <div
+    id="claim-modal"
+    class="modal-backdrop is-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="claim-modal-title"
+  >
+    <div class="modal-sheet claim-modal-sheet">
+      <div class="modal-head">
+        <div class="claim-modal-head-meta">
+          <div id="claim-modal-badges" class="claim-modal-badges"></div>
+          <h2 id="claim-modal-title">ვერიფიცირებული პირველწყარო</h2>
+        </div>
+        <button type="button" id="btn-close-claim-modal" class="btn-modal-close" aria-label="დახურვა">✕</button>
+      </div>
+      <div id="claim-modal-body" class="claim-modal-body"></div>
+    </div>
+  </div>
+
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     crossorigin=""
   ></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="evolution_ui.js"></script>
 </body>
 </html>

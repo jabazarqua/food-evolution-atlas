@@ -125,12 +125,13 @@ body {
 
 .view-switcher {
   display: inline-flex;
+  flex-wrap: wrap;
   background: var(--bg-subtle);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-md);
   padding: 4px;
   gap: 4px;
-  flex-shrink: 0;
+  max-width: 100%;
 }
 
 .view-tab {
@@ -139,11 +140,12 @@ body {
   background: transparent;
   color: var(--ink-secondary);
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  padding: 9px 16px;
+  padding: 8px 13px;
   border-radius: var(--radius-sm);
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -253,7 +255,7 @@ body {
 
 .epoch-stepper {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--epoch-count, 6), minmax(0, 1fr));
   gap: 8px;
   flex: 1;
   min-width: 0;
@@ -1381,14 +1383,22 @@ body {
 
   .view-switcher {
     width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .view-switcher::-webkit-scrollbar {
+    display: none;
   }
 
   .view-tab {
-    min-height: 42px;
-    padding: 8px 10px;
-    font-size: 0.85rem;
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 0.83rem;
     text-align: center;
   }
 
@@ -1517,5 +1527,1317 @@ body {
 @media (max-width: 600px) {
   .trail-routes-list {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================================
+   Evolution Layers, Verified Claims Modal & New Atlas Views
+   ========================================================================= */
+
+.evolution-sources-wrap {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.evolution-sources-heading {
+  margin: 0 0 8px !important;
+  font-size: 0.8rem !important;
+  font-weight: 700;
+  color: var(--accent-botanical-dark) !important;
+}
+
+.source-pill-verified {
+  background: var(--accent-botanical-soft);
+  border-color: #bcd9c8;
+  color: var(--accent-botanical-dark);
+}
+
+.map-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-georgia-quick {
+  appearance: none;
+  border: 1px solid #8a2c38;
+  background: #fdf2f3;
+  color: #7c222e;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-georgia-quick:hover,
+.btn-georgia-quick.is-active {
+  background: #8a2c38;
+  color: #ffffff;
+}
+
+/* Additional Map Dots & Markers */
+.dot-georgia,
+.cwhf-marker-georgia {
+  background: #8a2c38;
+}
+
+.dot-gene,
+.cwhf-marker-gene {
+  background: #2f5d8a;
+}
+
+.dot-hpylori,
+.cwhf-marker-hpylori {
+  background: var(--accent-ochre);
+}
+
+.popup-evidence {
+  margin-top: 5px !important;
+  font-size: 0.78rem !important;
+}
+
+.popup-claims {
+  margin-top: 7px;
+}
+
+/* Georgia Overlay & Georgian Wheat Box */
+.georgia-overlay-card {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: #fff9fa;
+  border: 1px solid #e4c2c7;
+  border-left: 4px solid #8a2c38;
+  border-radius: var(--radius-md);
+}
+
+.georgia-overlay-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.georgia-meta-pill {
+  background: #f9e8ea;
+  color: #7c222e;
+}
+
+.btn-open-full-georgia {
+  appearance: none;
+  border: 1px solid #8a2c38;
+  background: #8a2c38;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.georgian-wheat-box {
+  margin: 10px 0;
+  padding: 11px 13px;
+  background: #fcf8ec;
+  border: 1px solid #e5d2a1;
+  border-left: 3px solid var(--accent-ochre);
+  border-radius: var(--radius-sm);
+}
+
+.georgian-wheat-head {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-ochre);
+  margin-bottom: 4px;
+}
+
+.georgian-wheat-box p {
+  margin: 0 0 6px;
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+}
+
+.trail-dual-impacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.trail-subimpact {
+  padding: 8px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+/* Inline Epoch Inspector Cross-Link Callouts */
+.inspector-evo-callout {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-warm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.callout-georgia {
+  background: #fff9fa;
+  border-color: #e4c2c7;
+}
+
+.callout-gene {
+  background: #f4f8fb;
+  border-color: #c8dae8;
+}
+
+.callout-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.callout-head h4 {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-primary);
+}
+
+.callout-item {
+  padding: 8px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+}
+
+.callout-item-title {
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+  margin-bottom: 3px;
+}
+
+.callout-item p {
+  margin: 0 0 6px;
+  font-size: 0.81rem;
+  color: var(--ink-secondary);
+}
+
+.btn-inline-link {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--accent-botanical-dark);
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inline-locus-chip {
+  appearance: none;
+  border: 1px solid #b6cde0;
+  background: #ffffff;
+  color: #1f4261;
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.inline-locus-chip:hover {
+  background: #2f5d8a;
+  color: #ffffff;
+  border-color: #2f5d8a;
+}
+
+/* =========================================================================
+   Verified Claim Badges & Citation Modal
+   ========================================================================= */
+
+.claim-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.claim-badges-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.claim-badge-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.claim-badge-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(31, 36, 33, 0.12);
+}
+
+.claim-badge-btn.status-verified,
+.claim-status-pill.status-verified {
+  background: var(--accent-botanical-soft);
+  color: var(--accent-botanical-dark);
+  border-color: #b7d7c5;
+}
+
+.claim-badge-btn.status-synthesis,
+.claim-status-pill.status-synthesis {
+  background: var(--accent-ochre-soft);
+  color: var(--accent-ochre);
+  border-color: #e4cf9c;
+}
+
+.claim-badge-btn.status-gap,
+.claim-status-pill.status-gap {
+  background: #f4f1ec;
+  color: #7b4c39;
+  border: 1px dashed #c79a86;
+}
+
+.claim-badge-btn.status-unknown,
+.claim-status-pill.status-unknown {
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  border-color: var(--border-strong);
+}
+
+.claim-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.claim-status-pill.status-historical {
+  background: #f5ecdc;
+  color: #6b4b1e;
+  border-color: #d7bf95;
+}
+
+.claim-modal-sheet {
+  max-width: 720px;
+}
+
+.claim-modal-head-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.claim-modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.claim-id-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--ink-primary);
+  color: #ffffff;
+}
+
+.claim-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.claim-section-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.claim-ka-box {
+  padding: 12px 14px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+}
+
+.claim-ka-box p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-primary);
+}
+
+.claim-historical-warning {
+  padding: 10px 13px;
+  background: #f9f1e1;
+  border: 1px solid #dfc596;
+  border-left: 4px solid #8a6220;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  color: #5b3f14;
+}
+
+.claim-citations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.claim-verbatim-card {
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-left: 4px solid var(--accent-botanical);
+  border-radius: var(--radius-md);
+}
+
+.claim-cite-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.claim-source-file {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--accent-botanical-dark);
+  word-break: break-all;
+}
+
+.claim-locator-pill {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-terracotta-soft);
+  color: var(--accent-terracotta-dark);
+}
+
+.claim-pmcid-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.claim-verbatim-quote {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--bg-paper);
+  border-radius: var(--radius-sm);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--ink-primary);
+}
+
+.claim-cite-idx {
+  margin-top: 6px;
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.claim-synthesis-box,
+.claim-gap-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.87rem;
+}
+
+.claim-synthesis-box {
+  background: var(--accent-ochre-soft);
+  border: 1px solid #e4cf9c;
+  color: var(--ink-primary);
+}
+
+.claim-synthesis-hint {
+  margin: 0 0 8px;
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+}
+
+.claim-gap-box {
+  background: #f9f4f0;
+  border: 1px dashed #c79a86;
+  color: #6b3d2b;
+}
+
+.claim-gap-box p {
+  margin: 0;
+}
+
+.claim-clinical-note {
+  padding: 10px 13px;
+  background: #eef6f1;
+  border: 1px solid #bedac9;
+  border-radius: var(--radius-sm);
+  font-size: 0.83rem;
+  color: var(--accent-botanical-dark);
+}
+
+.claim-modal-footer-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-warm);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* =========================================================================
+   Shared Evolution View Layouts
+   ========================================================================= */
+
+.evo-view {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.evo-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.evo-filter-pill {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-inset);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.evo-filter-pill:hover {
+  border-color: var(--accent-botanical);
+  color: var(--accent-botanical-dark);
+}
+
+.evo-filter-pill.is-active {
+  background: var(--accent-botanical);
+  border-color: var(--accent-botanical);
+  color: #ffffff;
+}
+
+.sub-leaflet-map {
+  width: 100%;
+  height: 360px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-warm);
+  background: #eef2ef;
+  z-index: 1;
+}
+
+.cross-link-chip,
+.hotspot-chip {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-inset);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cross-link-chip:hover {
+  background: var(--accent-botanical-soft);
+  border-color: var(--accent-botanical);
+  color: var(--accent-botanical-dark);
+}
+
+.cross-link-trail:hover {
+  background: var(--accent-terracotta-soft);
+  border-color: var(--accent-terracotta);
+  color: var(--accent-terracotta-dark);
+}
+
+.hotspot-chip:hover {
+  background: #ebf3fa;
+  border-color: #2f5d8a;
+  color: #1f4261;
+}
+
+/* 1) Gene–Culture View */
+.adna-banner {
+  margin-top: 8px;
+  padding: 13px 15px;
+  background: var(--accent-botanical-soft);
+  border: 1px solid #c2dece;
+  border-left: 4px solid var(--accent-botanical);
+  border-radius: var(--radius-md);
+}
+
+.adna-banner-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--accent-botanical-dark);
+  margin-bottom: 4px;
+}
+
+.adna-banner-text {
+  margin: 0 0 6px;
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+}
+
+.gc-loci-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.locus-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.locus-card.is-gap-card {
+  background: #fcfaf7;
+  border: 1.5px dashed #cfa897;
+}
+
+.locus-card.is-highlighted {
+  border-color: var(--accent-terracotta);
+  box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.22);
+}
+
+.locus-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.locus-gene-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.gene-symbol-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: #2f5d8a;
+  color: #ffffff;
+}
+
+.locus-title {
+  margin: 0;
+  font-family: "Noto Serif Georgian", "Noto Sans Georgian", serif;
+  font-size: 1.08rem;
+  color: var(--ink-primary);
+}
+
+.locus-selective-food {
+  font-size: 0.84rem;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  color: var(--ink-primary);
+}
+
+.locus-mechanism {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+}
+
+.locus-clinical-box {
+  padding: 10px 12px;
+  background: #fcf9f1;
+  border: 1px solid #eadcbe;
+  border-radius: var(--radius-sm);
+}
+
+.locus-clinical-kicker {
+  display: block;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--accent-ochre);
+  margin-bottom: 3px;
+}
+
+.locus-clinical-box p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+}
+
+.locus-subrow {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.locus-subrow-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+/* 2) Log-Time & 24h Clock + Historical Ideas */
+.log-clock-grid {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.88fr) minmax(320px, 1.32fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.clock-panel {
+  padding: 14px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.clock24-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.clock-caption {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.log-detail-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.log-ruler-wrap {
+  padding: 12px 14px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+}
+
+.log-ruler-track {
+  position: relative;
+  height: 36px;
+  margin: 6px 8px 4px;
+}
+
+.log-ruler-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-botanical) 0%, var(--accent-ochre) 65%, var(--accent-terracotta) 100%);
+}
+
+.log-node-btn {
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: none;
+  background: transparent;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.log-node-dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 3px solid var(--accent-botanical);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.log-node-btn.is-active .log-node-dot,
+.log-node-btn:hover .log-node-dot {
+  transform: scale(1.28);
+  background: var(--accent-terracotta);
+  border-color: #ffffff;
+}
+
+.log-ruler-ticks {
+  position: relative;
+  height: 18px;
+  margin: 0 8px;
+}
+
+.log-tick {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.log-active-card {
+  padding: 14px 16px;
+  background: #fffaf7;
+  border: 1px solid #ecc6b8;
+  border-left: 4px solid var(--accent-terracotta);
+  border-radius: var(--radius-md);
+}
+
+.log-active-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.clock-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-terracotta-soft);
+  color: var(--accent-terracotta-dark);
+}
+
+.log-active-card h3 {
+  margin: 0 0 6px;
+  font-family: "Noto Serif Georgian", "Noto Sans Georgian", serif;
+  font-size: 1.08rem;
+}
+
+.log-active-card p {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.log-milestones-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.log-milestone-row {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 8px 11px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.log-milestone-row:hover {
+  border-color: var(--accent-botanical);
+  background: var(--accent-botanical-soft);
+}
+
+.log-milestone-row.is-active {
+  background: var(--accent-botanical);
+  border-color: var(--accent-botanical);
+  color: #ffffff;
+}
+
+.log-row-clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.log-row-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.log-row-years {
+  font-size: 0.76rem;
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+/* Historical Ideas Section (Darwin 1868 / de Candolle 1884) */
+.historical-ideas-section {
+  background: #fbf7ef;
+  border: 1px solid #dfd0b3;
+}
+
+.eyebrow-sepia {
+  color: #7c5619;
+}
+
+.historical-epistemic-banner {
+  padding: 10px 13px;
+  margin-bottom: 14px;
+  background: #f5ebd6;
+  border: 1px solid #d9c093;
+  border-left: 4px solid #8a6220;
+  border-radius: var(--radius-sm);
+  font-size: 0.83rem;
+  color: #5b3f14;
+}
+
+.historical-ideas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.historical-idea-card {
+  padding: 14px 16px;
+  background: #fffdf8;
+  border: 1px solid #e2d4b8;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.historical-idea-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.historical-author {
+  font-family: "Noto Serif Georgian", "Noto Sans Georgian", serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #5b3f14;
+}
+
+.historical-year {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f3e6cc;
+  color: #6b4b1e;
+}
+
+.historical-work {
+  font-style: italic;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.historical-idea-text {
+  margin: 2px 0 4px;
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+}
+
+/* 3) Microbiome & GI Mismatch View */
+.microbiome-curve-wrap {
+  margin-top: 8px;
+}
+
+.microbiome-curve-svg {
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  display: block;
+  margin: 0 auto 14px;
+}
+
+.microbiome-stages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.mb-stage-card {
+  padding: 13px 14px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mb-stage-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.mb-stage-num {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-botanical-dark);
+}
+
+.mb-stage-card h4 {
+  margin: 0;
+  font-family: "Noto Serif Georgian", "Noto Sans Georgian", serif;
+  font-size: 0.98rem;
+}
+
+.mb-stage-summary {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.mb-taxa-box {
+  padding: 7px 9px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  font-size: 0.79rem;
+  color: var(--ink-secondary);
+}
+
+.mismatch-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mismatch-card {
+  padding: 14px 16px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mismatch-card.is-gap-card {
+  border-style: dashed;
+  border-color: #cfa897;
+}
+
+.mismatch-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.mismatch-card-head h4 {
+  margin: 0;
+  font-family: "Noto Serif Georgian", "Noto Sans Georgian", serif;
+  font-size: 1.04rem;
+}
+
+.mismatch-trio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mismatch-box {
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-warm);
+  font-size: 0.82rem;
+}
+
+.box-ancestral {
+  background: #f5faf7;
+  border-color: #cde3d5;
+}
+
+.box-modern {
+  background: #fdf6f3;
+  border-color: #eed0c5;
+}
+
+.mismatch-kicker {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.box-ancestral .mismatch-kicker {
+  color: var(--accent-botanical-dark);
+}
+
+.box-modern .mismatch-kicker {
+  color: var(--accent-terracotta-dark);
+}
+
+.mismatch-box p {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.mismatch-mechanism {
+  padding: 9px 11px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+}
+
+.hp-layout {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.85fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.hp-strains-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.hp-strain-btn {
+  appearance: none;
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.hp-strain-btn:hover {
+  border-color: var(--accent-ochre);
+  background: var(--accent-ochre-soft);
+}
+
+.hp-strain-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 0.84rem;
+}
+
+.hp-strain-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-ochre);
+}
+
+.hp-strain-btn p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+/* 4) Georgia Layer View */
+.georgia-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.9fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.georgia-spotlights {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.georgia-spotlight-card {
+  padding: 14px 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-warm);
+}
+
+.spotlight-wine {
+  background: #fdf6f8;
+  border-color: #e4c2cc;
+  border-left: 4px solid #8a2c38;
+}
+
+.spotlight-wheat {
+  background: #fcf8ec;
+  border-color: #e5d2a1;
+  border-left: 4px solid var(--accent-ochre);
+}
+
+.spotlight-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.spotlight-top h3 {
+  margin: 0;
+  font-family: "Noto Serif Georgian", "Noto Sans Georgian", serif;
+  font-size: 1.02rem;
+}
+
+.georgia-spotlight-card p {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.georgia-nodes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.georgia-site-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  border-top: 3px solid #8a2c38;
+}
+
+.georgia-site-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.georgia-site-title {
+  margin: 0;
+  font-family: "Noto Serif Georgian", "Noto Sans Georgian", serif;
+  font-size: 1.12rem;
+}
+
+.georgia-site-summary {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+}
+
+.georgia-evidence-box {
+  padding: 9px 11px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.georgia-site-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* Responsive overrides for new views */
+@media (max-width: 1020px) {
+  .gc-loci-grid,
+  .log-clock-grid,
+  .historical-ideas-grid,
+  .mismatch-cards-grid,
+  .hp-layout,
+  .georgia-main-grid,
+  .georgia-nodes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  .trail-dual-impacts,
+  .mismatch-trio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sub-leaflet-map {
+    height: 270px;
+  }
+
+  .log-milestone-row {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .log-row-years {
+    grid-column: 1 / -1;
   }
 }
